@@ -1,0 +1,17 @@
+FoamFile { version 2.0; format ascii; class dictionary; object topoSetDict; }
+actions
+(
+    { name keepCells; type cellSet; action new; source zoneToCell; zone fluid; }
+
+    { name badCells; type cellSet; action new; source faceToCell; sets ( nonOrthoFaces ); option any; }
+    { name badCells; type cellSet; action add; source faceToCell; sets ( skewFaces ); option any; }
+    { name badCells; type cellSet; action add; source faceToCell; sets ( lowVolRatioFaces ); option any; }
+    { name badCells; type cellSet; action add; source faceToCell; sets ( lowWeightFaces ); option any; }
+    { name badCells; type cellSet; action add; source cellToCell; sets ( microCells ); }
+    { name badCells; type cellSet; action add; source cellToCell; sets ( highAspectRatioCells ); }
+    { name badCells; type cellSet; action add; source cellToCell; sets ( oneInternalFaceCells ); }
+    // grow by one layer so no thin slivers are left beside the removed region
+    { name badFaces;  type faceSet; action new; source cellToFace; sets ( badCells ); option all; }
+    { name badCells;  type cellSet; action add; source faceToCell; sets ( badFaces ); option any; }
+    { name keepCells; type cellSet; action delete; source cellToCell; sets ( badCells ); }
+);

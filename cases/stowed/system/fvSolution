@@ -1,0 +1,68 @@
+/*--------------------------------*- C++ -*----------------------------------\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2512                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    ""system"";
+    object      fvSolution;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+solvers
+{
+    p
+    {
+        // PCG + diagonal (Jacobi): this mesh spans face areas 1e-11..2e-4 m^2 (0.35 mm
+        // cells at the hinge bores up to 12 mm far-field). GAMG's faceAreaPair
+        // agglomeration produces a singular coarse level on that range (verified:
+        // "Singular matrix" with a direct coarsest solve), and DIC's incomplete-
+        // Cholesky cancels to zero on the thin cusp-cell chains (sigFpe).
+        solver           PCG;
+        preconditioner   diagonal;
+        tolerance        1e-06;
+        relTol           0.05;
+        maxIter          400;
+    }
+
+    "(U|k|omega|nuTilda)"
+    {
+        solver           smoothSolver;
+        smoother         symGaussSeidel;
+        tolerance        1e-07;
+        relTol           0.1;
+        maxIter          20;
+    }
+}
+
+SIMPLE
+{
+    nNonOrthogonalCorrectors 2;
+    consistent      no;     // plain SIMPLE: SIMPLEC's rAtU can cancel to zero on tiny cells
+
+    residualControl
+    {
+        U               1e-4;
+        p               1e-4;
+        "(k|omega|nuTilda)"  1e-4;
+    }
+}
+
+relaxationFactors
+{
+    fields
+    {
+        p               0.2;
+    }
+    equations
+    {
+        U               0.3;
+        "(k|omega|nuTilda)"  0.2;
+    }
+}

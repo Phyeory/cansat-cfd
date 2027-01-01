@@ -1,0 +1,103 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2512                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : v2512 OPENFOAM=2512 version=v2512
+Arch   : "LSB;label=32;scalar=64"
+Exec   : checkMesh
+Date   : Dec 31 2026
+Time   : 15:46:13
+Host   : nixos
+PID    : 3062491
+I/O    : uncollated
+Case   : /home/KernelPanic/.zcode/workspace/6d6d2910-4278-45e6-9146-a7874b0033be/cansat-cfd/work/cases/deployed
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+memory pool : not available
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 0
+
+Check mesh...
+
+Time = 0
+
+Mesh stats 
+    points:           265630
+    faces:            2978943
+    internal faces:   2898053
+    cells:            1469249
+    faces per cell:   4
+    boundary patches: 6
+    point zones:      0
+    face zones:       0
+    cell zones:       1
+
+Overall number of cells of each type:
+    hexahedra:     0
+    prisms:        0
+    wedges:        0
+    pyramids:      0
+    tet wedges:    0
+    tetrahedra:    1469249
+    polyhedra:     0
+
+Checking topology...
+    Boundary definition OK.
+    Cell to face addressing OK.
+ ***Unused points found in the mesh, number unused by faces: 10834 number unused by cells: 10834
+  <<Writing 10834 unused points to set unusedPoints
+    Upper triangular ordering OK.
+    Face vertices OK.
+    Number of regions: 1 (OK).
+
+Checking patch topology for multiply connected surfaces...
+    Patch               Faces    Points     Surface topology
+    vessel              3304     1950     ok (non-closed singly connected)  
+    servo               0        0        ok (empty)                        
+    fin                 5898     3267     ok (non-closed singly connected)  
+    sides               54244    27358    ok (non-closed singly connected)  
+    outlet              8698     4468     ok (non-closed singly connected)  
+    inlet               8746     4492     ok (non-closed singly connected)  
+    ".*"                80890    40385    ok (closed singly connected)      
+
+
+Checking faceZone topology for multiply connected surfaces...
+    No faceZones found.
+
+Checking basic cellZone addressing...
+    CellZone            Cells        Points       Volume       BoundingBox
+    fluid               1469249      254796       0.538664     (-0.35 -0.35 -0.685) (0.35 0.35 0.415)
+
+Checking basic pointZone addressing...
+    No pointZones found.
+
+Checking geometry...
+    Overall domain bounding box (-0.35 -0.35 -0.685) (0.35 0.35 0.415)
+    Mesh has 3 geometric (non-empty/wedge) directions (1 1 1)
+    Mesh has 3 solution (non-empty) directions (1 1 1)
+    Boundary openness (6.03625e-18 1.53539e-18 -7.30037e-16) OK.
+ ***High aspect ratio cells found, Max aspect ratio: 974091, number of cells 30
+  <<Writing 30 cells with high aspect ratio to set highAspectRatioCells
+    Minimum face area = 1.112e-11. Maximum face area = 0.000239134.  Face area magnitudes OK.
+    Min volume = 9.88955e-16. Max volume = 9.89498e-07.  Total volume = 0.538664.  Cell volumes OK.
+    Mesh non-orthogonality Max: 89.9994 average: 20.7242
+   *Number of severely non-orthogonal (> 70 degrees) faces: 1745.
+    Non-orthogonality check OK.
+  <<Writing 1745 non-orthogonal faces to set nonOrthoFaces
+    Face pyramids OK.
+ ***Max skewness = 10.4221, 16 highly skew faces detected which may impair the quality of the results
+  <<Writing 16 skew faces to set skewFaces
+    Coupled point location match (average 0) OK.
+
+Failed 3 mesh checks.
+
+End
+

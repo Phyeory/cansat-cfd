@@ -1,0 +1,10 @@
+fin mass 5087.565251787431 com (-0.14012787857071493, 29.475383298882036, 57.203229760322756)
+fluid 2 nsurf 37 t=0.1
+patch inlet 1
+patch outlet 1
+patch sides 4
+patch fin 31
+meshing t=0.1
+meshed nodes 134891 t=17.8
+wrote fin.msh t=19.6
+DONE fin

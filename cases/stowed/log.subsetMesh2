@@ -1,0 +1,86 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2512                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : v2512 OPENFOAM=2512 version=v2512
+Arch   : "LSB;label=32;scalar=64"
+Exec   : subsetMesh -overwrite keepCells -patch vessel
+Date   : Dec 31 2026
+Time   : 16:50:47
+Host   : nixos
+PID    : 3227858
+I/O    : uncollated
+Case   : /home/KernelPanic/.zcode/workspace/6d6d2910-4278-45e6-9146-a7874b0033be/cansat-cfd/work/cases/stowed
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+memory pool : not available
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 0
+
+Adding exposed internal faces to existing patch: vessel
+
+Using cellSet keepCells
+
+Subset 771911 of 771937 cells
+
+Reading cellSet: badCells fluid highAspectRatioCells microCells region0 region1 region10 region11 region12 region13 region14 region15 region16 region17 region18 region19 region2 region20 region21 region22 region23 region24 region25 region26 region27 region28 region29 region3 region4 region5 region6 region7 region8 region9 twoInternalFacesCells underdeterminedCells zeroInternal
+Subsetting cellSet badCells
+Subsetting cellSet fluid
+Subsetting cellSet highAspectRatioCells
+Subsetting cellSet microCells
+Subsetting cellSet region0
+Subsetting cellSet region1
+Subsetting cellSet region10
+Subsetting cellSet region11
+Subsetting cellSet region12
+Subsetting cellSet region13
+Subsetting cellSet region14
+Subsetting cellSet region15
+Subsetting cellSet region16
+Subsetting cellSet region17
+Subsetting cellSet region18
+Subsetting cellSet region19
+Subsetting cellSet region2
+Subsetting cellSet region20
+Subsetting cellSet region21
+Subsetting cellSet region22
+Subsetting cellSet region23
+Subsetting cellSet region24
+Subsetting cellSet region25
+Subsetting cellSet region26
+Subsetting cellSet region27
+Subsetting cellSet region28
+Subsetting cellSet region29
+Subsetting cellSet region3
+Subsetting cellSet region4
+Subsetting cellSet region5
+Subsetting cellSet region6
+Subsetting cellSet region7
+Subsetting cellSet region8
+Subsetting cellSet region9
+Subsetting cellSet twoInternalFacesCells
+Subsetting cellSet underdeterminedCells
+Subsetting cellSet zeroInternal
+Reading faceSet: badFaces lowVolRatioFaces lowWeightFaces nonOrthoFaces skewFaces
+Subsetting faceSet badFaces
+Subsetting faceSet lowVolRatioFaces
+Subsetting faceSet lowWeightFaces
+Subsetting faceSet nonOrthoFaces
+Subsetting faceSet skewFaces
+Reading pointSet: nearPoints nonManifoldPoints shortEdges unusedPoints
+Subsetting pointSet nearPoints
+Subsetting pointSet nonManifoldPoints
+Subsetting pointSet shortEdges
+Subsetting pointSet unusedPoints
+Writing subsetted mesh and fields to time 0
+
+End
+

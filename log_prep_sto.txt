@@ -1,0 +1,5 @@
+[stowed] converted:  cells: 774693
+microCells: 290 cells with V < 1e-10 m^3 (of 774693), min V = 3.24e-15
+post-pass 1: removing 26 zero-internal-face cells
+final:  cells: 771911 |  Mesh non-orthogonality Max: 69.7979 average: 20.648 | Failed 1 mesh checks. |  Min volume = 1.09867e-10. Max volume = 
+[stowed] ready

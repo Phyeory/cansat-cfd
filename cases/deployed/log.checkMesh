@@ -1,0 +1,130 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2512                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : v2512 OPENFOAM=2512 version=v2512
+Arch   : "LSB;label=32;scalar=64"
+Exec   : checkMesh -allGeometry
+Date   : Dec 31 2026
+Time   : 16:49:27
+Host   : nixos
+PID    : 3222826
+I/O    : uncollated
+Case   : /home/KernelPanic/.zcode/workspace/6d6d2910-4278-45e6-9146-a7874b0033be/cansat-cfd/work/cases/deployed
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+memory pool : not available
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 0
+
+Check mesh...
+    Enabling all geometry checks.
+
+Time = 0
+
+Mesh stats 
+    points:           139033
+    faces:            1604939
+    internal faces:   1553125
+    cells:            789516
+    faces per cell:   4
+    boundary patches: 6
+    point zones:      0
+    face zones:       0
+    cell zones:       1
+
+Overall number of cells of each type:
+    hexahedra:     0
+    prisms:        0
+    wedges:        0
+    pyramids:      0
+    tet wedges:    0
+    tetrahedra:    789516
+    polyhedra:     0
+
+Checking topology...
+    Boundary definition OK.
+    Cell to face addressing OK.
+    Point usage OK.
+    Upper triangular ordering OK.
+    Face vertices OK.
+   *Number of regions: 14
+    The mesh has multiple regions which are not connected by any face.
+  <<Writing region information to "0/cellToRegion"
+  <<Writing region 0 with 789474 cells to cellSet region0
+  <<Writing region 1 with 2 cells to cellSet region1
+  <<Writing region 2 with 2 cells to cellSet region2
+  <<Writing region 3 with 2 cells to cellSet region3
+  <<Writing region 4 with 2 cells to cellSet region4
+  <<Writing region 5 with 2 cells to cellSet region5
+  <<Writing region 6 with 2 cells to cellSet region6
+  <<Writing region 7 with 2 cells to cellSet region7
+  <<Writing region 8 with 2 cells to cellSet region8
+  <<Writing region 9 with 12 cells to cellSet region9
+  <<Writing region 10 with 2 cells to cellSet region10
+  <<Writing region 11 with 2 cells to cellSet region11
+  <<Writing region 12 with 5 cells to cellSet region12
+  <<Writing region 13 with 5 cells to cellSet region13
+
+Checking patch topology for multiply connected surfaces...
+    Patch               Faces    Points     Surface topology  Bounding box
+    vessel              6219     3342     multiply connected (shared edge)   (-0.0434529 -0.045032 0) (0.0423226 0.0416575 0.115185)
+    servo               0        0        ok (empty)                        
+    fin                 5025     2957     ok (non-closed singly connected)   (-0.0956185 -0.0956185 0.00599955) (0.0956185 0.0956185 0.0311887)
+    sides               30780    15566    ok (non-closed singly connected)   (-0.35 -0.35 -0.685) (0.35 0.35 0.415)
+    outlet              4888     2533     ok (non-closed singly connected)   (-0.35 -0.35 0.415) (0.35 0.35 0.415)
+    inlet               4902     2540     ok (non-closed singly connected)   (-0.35 -0.35 -0.685) (0.35 0.35 -0.685)
+    ".*"                51814    25724    multiply connected (shared edge)   (-0.35 -0.35 -0.685) (0.35 0.35 0.415)
+
+Detected 123 bad edges (possibly relevant for finite-area)
+
+Checking faceZone topology for multiply connected surfaces...
+    No faceZones found.
+  <<Writing 164 conflicting points to set nonManifoldPoints
+
+Checking basic cellZone addressing...
+    CellZone            Cells        Points       Volume       BoundingBox
+    fluid               789516       139033       0.538633     (-0.35 -0.35 -0.685) (0.35 0.35 0.415)
+
+Checking basic pointZone addressing...
+    No pointZones found.
+
+Checking geometry...
+    Overall domain bounding box (-0.35 -0.35 -0.685) (0.35 0.35 0.415)
+    Mesh has 3 geometric (non-empty/wedge) directions (1 1 1)
+    Mesh has 3 solution (non-empty) directions (1 1 1)
+    Boundary openness (-1.65081e-18 1.24793e-18 1.4233e-16) OK.
+    Max cell openness = 4.04637e-16 OK.
+    Max aspect ratio = 23.4701 OK.
+    Minimum face area = 8.30114e-08. Maximum face area = 0.000396342.  Face area magnitudes OK.
+    Min volume = 1.01019e-10. Max volume = 2.72402e-06.  Total volume = 0.538633.  Cell volumes OK.
+    Mesh non-orthogonality Max: 69.8995 average: 20.754
+    Non-orthogonality check OK.
+    Face pyramids OK.
+    Max skewness = 1.55087 OK.
+    Coupled point location match (average 0) OK.
+    Face tets OK.
+    Min/max edge length = 0.000356624 0.036483 OK.
+    All angles in faces OK.
+    All face flatness OK.
+    Cell determinant (wellposedness) : minimum: 0 average: 0.17002
+ ***Cells with small determinant (< 0.001) found, number of cells: 1862
+  <<Writing 1862 under-determined cells to set underdeterminedCells
+    Concave cell check OK.
+    Face interpolation weight : minimum: 0.0687475 average: 0.438298
+    Face interpolation weight check OK.
+    Face volume ratio : minimum: 0.0738227 average: 0.794738
+    Face volume ratio check OK.
+
+Failed 1 mesh checks.
+
+End
+

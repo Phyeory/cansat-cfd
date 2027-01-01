@@ -1,0 +1,12 @@
+body fused [(3, 11)] t=2.8
+fused cutter 1 -> [(3, 11)] t=4.1
+fused cutter 2 -> [(3, 11)] t=5.6
+fused cutter 3 -> [(3, 11)] t=6.9
+fused cutter 4 -> [(3, 11)] t=8.8
+fused cutter 6 -> [(3, 11)] t=9.8
+fused cutter solid(s): [(3, 11)]
+fluid [(3, 12)] nsurf 357 t=10.2
+surface OK nodes 51219 t=26.7
+VOLUME OK nodes 267108 t=83.5
+wrote dt4_deployed.msh
+DONE dt4 deployed

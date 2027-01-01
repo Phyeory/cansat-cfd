@@ -1,0 +1,2 @@
+[19:28:52] cap 300 reached for fin (iter=303) -> stopping pid 3610691
+[20:01:55] cap 300 reached for stowed (iter=301) -> stopping pid 3648623

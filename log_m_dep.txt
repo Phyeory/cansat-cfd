@@ -1,0 +1,12 @@
+body 8 fins [1, 2, 3, 4] servo 6
+fluid 12 nsurf 357 t=6.1
+patch inlet 1
+patch outlet 1
+patch sides 4
+patch vessel 127
+patch fin 214
+patch servo 10
+meshing t=6.1
+meshed nodes 147300 t=23.5
+wrote deployed.msh t=24.3
+DONE deployed

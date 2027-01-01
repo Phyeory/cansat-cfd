@@ -1,0 +1,18 @@
+########## body
+stage body cutters 1 fluid [(3, 12)] nsurf 387 t=3.1
+surface OK nodes 53264 t=21.2
+VOLUME OK nodes 285544 t=87.1
+wrote mp_deployed_body.msh
+DONE deployed body
+########## bodyfin
+stage bodyfin cutters 5 fluid [(3, 12)] nsurf 395 t=9.3
+surface OK nodes 51487 t=27.2
+VOLUME OK nodes 266800 t=85.9
+wrote mp_deployed_bodyfin.msh
+DONE deployed bodyfin
+########## bodyfinservo
+Traceback (most recent call last):
+  File "/home/KernelPanic/.zcode/workspace/6d6d2910-4278-45e6-9146-a7874b0033be/cansat-cfd/work/mesh_probe.py", line 49, in <module>
+    elif stage == 'bodyfinservo' and name in ('fin', 'servo', 'cap'): cutters += tgs
+                                                                      ^^^^^^^^^^^^^^
+TypeError: 'int' object is not iterable

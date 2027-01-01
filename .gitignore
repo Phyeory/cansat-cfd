@@ -1,0 +1,24 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# LaTeX build artifacts
+report.aux
+report.log
+report.out
+report.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# OpenFOAM generated time directories (keep 0/, system/, postProcessing/, logs)
+cases/*/[0-9][0-9]*/
+cases/*/VTK/
+cases/*/constant/polyMesh/
+cases/*/constant/polyMesh.bak/
+
+# Generated volume meshes and geometry exports (reproducible from build_mesh.py / CAD scripts)
+*.msh
+*.stl
+
+# Superseded first-generation meshes
+v1/
