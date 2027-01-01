@@ -6,7 +6,7 @@ C=$1
 W=/home/KernelPanic/cansat-cfd
 cd $W
 rm -rf cases/$C/constant/polyMesh cases/$C/[1-9]* 2>/dev/null
-python3 make_case.py $C > /dev/null
+python3 $W/scripts/build/make_case.py $C > /dev/null
 echo "[$C] gmshToFoam ..."
 gmshToFoam $W/meshes/$C.msh -case $W/cases/$C -scale 0.001 > $W/cases/$C/log.gmshToFoam 2>&1 || { echo "[$C] gmshToFoam FAILED"; tail -20 $W/cases/$C/log.gmshToFoam; exit 1; }
 # reorder patches: rename default patch to 'sides' if present

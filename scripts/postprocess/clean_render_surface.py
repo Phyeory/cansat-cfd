@@ -5,7 +5,7 @@ boundary faces of cells removed by the mesh-cleaning step (subsetMesh folds
 exposed internal faces into the wall patch).  They are harmless for the
 solution (we already analysed their negligible force contribution) but they
 look bad in the 3-D pictures.  This script filters those out geometrically
-and writes clean .vtp files under <VTK dir>/boundary_clean/ for render_vtk.py.
+and writes clean .vtp files under <VTK dir>/boundary_clean/ for scripts/postprocess/render_vtk.py.
 
 Rules (all vertices of a triangle must satisfy):
   vessel  (deployed, stowed):  r <= 33.6 mm  and  -1 <= z <= 104.5 mm

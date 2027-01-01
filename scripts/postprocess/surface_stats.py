@@ -1,6 +1,6 @@
 """Pressure statistics and centre of pressure from foamToVTK boundary patches.
 
-usage: gpy surface_stats.py CONFIG TIME
+usage: ./scripts/gpy scripts/postprocess/surface_stats.py CONFIG TIME
   reads cases/<cfg>/VTK/<cfg>_<time>/boundary/{vessel,fin,servo}.vtp (ASCII VTK XML)
 Prints: pressure force vector (should match force.dat pressure_*), max/min p
 locations, centre of pressure.  Writes results/surface_<cfg>.json.

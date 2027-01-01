@@ -14,7 +14,7 @@ for f in 0/*; do
 done
 checkMesh -allGeometry -allTopology > log.checkMesh 2>&1   # generate all quality sets
 checkMesh -allGeometry -writeAllFields > log.checkMeshWF 2>&1
-python3 -I $W/micro_cells.py . 1e-10
+python3 -I $W/scripts/build/micro_cells.py . 1e-10
 
 # build the action list from the quality sets checkMesh actually wrote
 # (the FIRST badCells action must be 'new' - 'add' on a missing set is fatal)
@@ -60,7 +60,7 @@ echo "after: $(grep -E '^\s+cells:' log.checkMesh | tr -s ' ') | $(grep 'Mesh no
 # These are created when the removal above walls-in a neighbour. They have no
 # internal faces, so removing them exposes nothing new and the loop terminates.
 for pass in 1 2 3 4 5 6; do
-  n0=$(python3 -I $W/zero_internal.py . | awk '/0 internal faces/ {print $NF}')
+  n0=$(python3 -I $W/scripts/build/zero_internal.py . | awk '/0 internal faces/ {print $NF}')
   [ "$n0" = "0" ] && break
   echo "post-pass $pass: removing $n0 zero-internal-face cells"
   {
@@ -81,7 +81,7 @@ DICT2
   mv 0 0.fields; subsetMesh -overwrite keepCells -patch $WALL > log.subsetMesh2 2>&1; rc=$?; mv 0.fields 0
   [ $rc -ne 0 ] && { echo "post-pass subsetMesh failed"; break; }
 done
-python3 -I $W/zero_internal.py . | tail -2
+python3 -I $W/scripts/build/zero_internal.py . | tail -2
 rm -rf [1-9]* postProcessing
 checkMesh -allGeometry > log.checkMesh 2>&1
 echo "final: $(grep -E '^\s+cells:' log.checkMesh | tr -s ' ') | $(grep 'Mesh non-orthogonality' log.checkMesh | tr -s ' ') | $(grep -E 'Failed|Mesh OK' log.checkMesh | tail -1) | $(grep 'Min volume' log.checkMesh | tr -s ' ' | cut -c1-40)"

@@ -238,15 +238,19 @@ Interpretation:
 |---|---|
 | `cad/deployed.step` | **the requested deployed-fin STEP** (fins rotated 90° about the hinge lines) |
 | `cad/` | STEP/STL CAD exports (deployed.step, v10_heal.step, v10_raw.step, STL envelopes) + CAD preview PNGs |
-| `meshes/` | Gmsh volume meshes (MSH 2.2, mm): `deployed.msh`, `stowed.msh`, `fin.msh`, plus `dt4_deployed.msh`, `assy0.msh` — not tracked in git (gitignored); rebuild via `scripts/build_mesh.py` |
+| `meshes/` | Gmsh volume meshes (MSH 2.2, mm): `deployed.msh`, `stowed.msh`, `fin.msh`, plus `dt4_deployed.msh`, `assy0.msh` — not tracked in git (gitignored); rebuild via `scripts/build/build_mesh.py` |
 | `meshes/v1/` | first-generation meshes (superseded) |
+| `artifacts/` | Compressed archives of `cad/` and `meshes/` (`.tar.xz`) so a fresh clone gets the untracked inputs/meshes; `tar -xf artifacts/<name>.tar.xz` at the repo root restores them |
 | `cases/deployed/`, `cases/stowed/`, `cases/fin/` | OpenFOAM cases (0/, system/, logs, postProcessing). Time directories, VTK dumps and polyMesh are gitignored by design |
 | `results/summary.md`, `summary.json` | force tables (this report's §4) |
 | `results/surface_{deployed,stowed,fin}.json` | peak-pressure locations, CP, area |
 | `results/FIGURE_reference_style.png` | reference-style collage |
 | `results/compare_slices.png`, `compare.png`, `convergence.png` | comparisons |
 | `figs/*.png` | 15 ParaView renders (slice U/p, surface p, mesh, streamlines) |
-| `scripts/` | pipeline and diagnostics: `build_mesh.py`, `clean_mesh.sh`, `prep_case.sh`, `make_case.py`, `run_case.sh` / `run_chain.sh` / `run_sequence.sh` / `stop_cap.sh` / `progress.sh` (solver drivers), `render_vtk.py` (pvbatch), `render_cfd.py`, `render_stl.py`, `clean_render_surface.py`, `surface_stats.py`, `postprocess.py`, `collage.py`, `make_report_figures.py`, `make_aoa_case.py`, `make_deployed.py`, `stlutil.py`, `system_changePatchDict.py`, `zero_internal.py`, plus one-off mesh diagnostics (`dt3.py`, `dt4.py`, `dtest.py`, `heal_test.py`, `mesh_probe.py`, `gmsh_probe*.py`, `cut_*.py`, `test_*.py`, `diag_fields.py`, `micro_cells.py`, `patch_sa.py`) |
+| `scripts/build/` | mesh & case construction: `build_mesh.py`, `make_deployed.py`, `fix_v10.py`, `stlutil.py`, `render_stl.py`, `cut_*.py` (CAD repair experiments), `chk_patches.py`, `micro_cells.py`, `patch_sa.py`, `zero_internal.py`, `system_changePatchDict.py`, `make_case.py`, `prep_case.sh`, `clean_mesh.sh` |
+| `scripts/solve/` | solver drivers: `run_case.sh` / `run_chain.sh` / `run_sequence.sh` / `stop_cap.sh` / `progress.sh`; `make_aoa_case.py` |
+| `scripts/postprocess/` | after the solve: `render_vtk.py` (pvbatch), `render_cfd.py`, `clean_render_surface.py`, `surface_stats.py`, `postprocess.py`, `collage.py`, `make_report_figures.py` |
+| `scripts/diagnostics/` | one-off mesh development probes: `dt3.py`, `dt4.py`, `dtest.py`, `heal_test.py`, `mesh_probe.py`, `gmsh_probe*.py`, `test_domain.py`, `test_fill.py`, `test_frag.py`, `diag_fields.py`, `probe_step.py` |
 | `scripts/gpy`, `scripts/pyenv.sh` | Python wrapper (3.14.11 + numpy/matplotlib/gmsh bindings) |
 | `logs/` | diagnostic/run logs and completion markers from the campaign |
 | `refs/` | user-supplied reference screenshots (CAD images used as visual targets) |
@@ -255,11 +259,11 @@ Interpretation:
 > (225–300) and foamToVTK output are not on disk and are not tracked; the
 > deployed numbers in `results/summary.md` and `results/surface_deployed.json`
 > are intact. Stowed and fin time directories and VTK dumps are on disk but
-> untracked by design (regenerable via `scripts/build_mesh.py` →
-> `scripts/clean_mesh.sh` → `scripts/prep_case.sh`).
+> untracked by design (regenerable via `scripts/build/build_mesh.py` →
+> `scripts/build/clean_mesh.sh` → `scripts/build/prep_case.sh`).
 
-Reproduce: `./scripts/gpy scripts/build_mesh.py deployed && bash scripts/prep_case.sh deployed vessel &&
+Reproduce: `./scripts/gpy scripts/build/build_mesh.py deployed && bash scripts/build/prep_case.sh deployed vessel &&
 cd cases/deployed && simpleFoam` (stowed: same with `stowed`/`vessel`; fin:
 `fin`/`fin`), then `cd ../.. && foamToVTK -time 300 -fields '(U p)' -ascii` →
-`scripts/render_vtk.py` → `scripts/surface_stats.py` → `scripts/postprocess.py` →
-`scripts/collage.py`. `gpy` = python 3.14.11 wrapper (numpy/matplotlib/gmsh bindings).
+`scripts/postprocess/render_vtk.py` → `scripts/postprocess/surface_stats.py` → `scripts/postprocess/postprocess.py` →
+`scripts/postprocess/collage.py`. `gpy` = python 3.14.11 wrapper (numpy/matplotlib/gmsh bindings).

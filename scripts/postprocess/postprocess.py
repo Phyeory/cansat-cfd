@@ -1,6 +1,6 @@
 """Summarise OpenFOAM v2512 force output for the CanSat cases.
 
-usage: gpy postprocess.py            (run from cansat-cfd/work)
+usage: gpy postprocess.py            (run from the repository root)
 Reads cases/<cfg>/postProcessing/{forceCoeffs/0/coefficient.dat, forces/0/force.dat,
 forces/0/moment.dat}, averages the last AVG_FRACTION of the samples, and writes:
   results/summary.md / summary.json / convergence.png / compare.png

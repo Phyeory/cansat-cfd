@@ -19,7 +19,7 @@ Patches from gmsh: 'frontBackAndSides' -> slip? No: assign per-name:
 Force/moment functionObject 'forceCoeffs' on all wall patches, CoM at
 (0, 0, 0.0516) (can mid-height, mm z=51.6 -> m). Also a 'forces' object.
 
-usage: ./make_case.py CONFIG  (CONFIG = deployed|stowed|fin)  -> cases/CONFIG/
+usage: ./scripts/gpy scripts/build/make_case.py CONFIG  (CONFIG = deployed|stowed|fin)  -> cases/CONFIG/
 Requires cases/CONFIG/constant/polyMesh to already exist (from gmshToFoam).
 """
 import os, sys, shutil

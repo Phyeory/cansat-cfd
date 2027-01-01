@@ -1,6 +1,6 @@
 """Production Gmsh volume mesh for the CFD domain (mm; can axis +Z, bottom z=0).
 
-usage: ./gpy build_mesh.py CONFIG   CONFIG in {deployed, stowed, fin}
+usage: ./scripts/gpy scripts/build/build_mesh.py CONFIG   CONFIG in {deployed, stowed, fin}
 
 Recipe (verified): import STEP -> translate (axis->origin, bottom->z=0) ->
 fuse body+fill cylinder -> fuse ALL cutters into ONE solid -> single box cut
