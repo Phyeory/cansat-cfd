@@ -19,7 +19,7 @@ XM, XP, YM, YP, ZM, ZP = -350.0, 350.0, -350.0, 350.0, -685.0, 415.0
 def sync(): gmsh.model.occ.synchronize()
 
 if cfg in ('deployed', 'stowed'):
-    src = 'deployed.step' if cfg == 'deployed' else '/home/KernelPanic/Downloads/curvedFinAssy.step'
+    src = 'cad/deployed.step' if cfg == 'deployed' else '/home/KernelPanic/Downloads/curvedFinAssy.step'
     gmsh.model.occ.importShapes(src); sync()
     vol_of = {}
     for d, t in gmsh.model.getEntities(3):
@@ -112,7 +112,7 @@ gmsh.option.setNumber('Mesh.MeshSizeFromCurvature', 40)
 print('meshing t=%.1f' % (time.time()-t0), flush=True)
 gmsh.model.mesh.generate(3)
 print('meshed nodes', len(gmsh.model.mesh.getNodes()[0]), 't=%.1f' % (time.time()-t0), flush=True)
-gmsh.write(cfg + '.msh')
-print('wrote', cfg + '.msh', 't=%.1f' % (time.time()-t0), flush=True)
+gmsh.write('meshes/' + cfg + '.msh')
+print('wrote', 'meshes/' + cfg + '.msh', 't=%.1f' % (time.time()-t0), flush=True)
 gmsh.finalize()
 print('DONE', cfg)

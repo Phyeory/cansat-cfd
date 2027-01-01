@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Python 3.14.11 + numpy/matplotlib/scipy + Gmsh Python API
 W=/home/KernelPanic/cansat-cfd
-. $W/pyenv.sh
+. $W/scripts/pyenv.sh
 export LD_LIBRARY_PATH="$GLIBC244:$GMSH/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export PYTHONPATH="$GMSH/lib:$PYTHONPATH"
 exec "$PY" "$@"

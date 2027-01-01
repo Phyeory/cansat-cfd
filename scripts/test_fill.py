@@ -2,7 +2,7 @@ import gmsh, time, sys
 t0 = time.time()
 gmsh.initialize(); gmsh.option.setNumber('General.Terminal', 0)
 gmsh.model.add('t')
-gmsh.model.occ.importShapes('deployed.step'); gmsh.model.occ.synchronize()
+gmsh.model.occ.importShapes('cad/deployed.step'); gmsh.model.occ.synchronize()
 print('imported vols', gmsh.model.getEntities(3), 't=%.1f'%(time.time()-t0), flush=True)
 # translate: can axis -> z-axis, can bottom (z=34.641) -> 0
 gmsh.model.occ.translate(gmsh.model.getEntities(3), 36.839, -27.485, -34.641)

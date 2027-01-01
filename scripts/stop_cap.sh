@@ -2,7 +2,7 @@
 # Stop each running simpleFoam case when its iteration count reaches CAP.
 # Identifies cases from /proc/<pid>/cwd (NOT from log text, which can be stale).
 CAP=${1:-300}
-W=/home/KernelPanic/.zcode/workspace/6d6d2910-4278-45e6-9146-a7874b0033be/cansat-cfd/work
+W=/home/KernelPanic/cansat-cfd
 while true; do
   n=0
   for pid in $(pgrep -x simpleFoam); do

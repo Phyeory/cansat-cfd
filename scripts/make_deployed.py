@@ -3,7 +3,7 @@
 import gmsh, math, sys
 
 STEP_IN = '/home/KernelPanic/Downloads/curvedFinAssy.step'
-OUT_STEP = sys.argv[1] if len(sys.argv) > 1 else 'deployed.step'
+OUT_STEP = sys.argv[1] if len(sys.argv) > 1 else 'cad/deployed.step'
 AX, AY = -36.838841, 27.484702          # can axis (mm)
 ZH = 56.841                             # hinge line height (mm)
 HINGE = {                               # angle-sector -> (point, axis dir, rotation angle deg)

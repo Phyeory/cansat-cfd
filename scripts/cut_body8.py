@@ -1,7 +1,7 @@
 import gmsh, time, sys
 t0 = time.time(); mode = sys.argv[1]
 gmsh.initialize(); gmsh.option.setNumber('General.Terminal', 0)
-gmsh.model.add('d'); gmsh.model.occ.importShapes('deployed.step'); gmsh.model.occ.synchronize()
+gmsh.model.add('d'); gmsh.model.occ.importShapes('cad/deployed.step'); gmsh.model.occ.synchronize()
 gmsh.model.occ.translate(gmsh.model.getEntities(3), 36.839, -27.485, -34.641)
 # keep ONLY vol 8
 others = [(3,t) for d,t in gmsh.model.getEntities(3) if t != 8]

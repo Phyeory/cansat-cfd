@@ -10,7 +10,7 @@ gmsh.initialize(); gmsh.option.setNumber('General.Terminal', 0)
 gmsh.model.add(cfg)
 AX, AY, ZB = 36.839, 27.485, 34.641
 
-src = 'deployed.step' if cfg == 'deployed' else '/home/KernelPanic/Downloads/curvedFinAssy.step'
+src = 'cad/deployed.step' if cfg == 'deployed' else '/home/KernelPanic/Downloads/curvedFinAssy.step'
 gmsh.model.occ.importShapes(src); gmsh.model.occ.synchronize()
 vol_of = {}
 for d, t in gmsh.model.getEntities(3):
@@ -57,7 +57,7 @@ except Exception as e:
 try:
     gmsh.model.mesh.generate(3)
     print('VOLUME OK nodes', len(gmsh.model.mesh.getNodes()[0]), 't=%.1f' % (time.time()-t0), flush=True)
-    gmsh.write('dt4_%s.msh' % cfg)
+    gmsh.write('meshes/dt4_%s.msh' % cfg)
     print('wrote dt4_%s.msh' % cfg, flush=True)
 except Exception as e:
     print('VOLUME FAILED:', str(e)[:200], 't=%.1f' % (time.time()-t0), flush=True)

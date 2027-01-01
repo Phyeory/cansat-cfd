@@ -4,7 +4,7 @@
 configurations at a 20 m/s descent wind: fins deployed at 90° (built here from the
 stowed STEP), fins stowed (as supplied), and one CurvedFin alone.
 
-All paths are relative to `cansat-cfd/work/`. Run date: 2026-12-31.
+All paths are relative to the repository root (~/cansat-cfd). Run date: 2026-12-31.
 
 ---
 
@@ -236,20 +236,30 @@ Interpretation:
 
 | File | What |
 |---|---|
-| `deployed.step` | **the requested deployed-fin STEP** (fins rotated 90° about the hinge lines) |
-| `deployed.msh`, `stowed.msh`, `fin.msh` | Gmsh volume meshes (MSH 2.2, mm) |
-| `cases/deployed/`, `cases/stowed/`, `cases/fin/` | OpenFOAM cases (mesh, 0/, system/, logs, postProcessing) |
+| `cad/deployed.step` | **the requested deployed-fin STEP** (fins rotated 90° about the hinge lines) |
+| `cad/` | STEP/STL CAD exports (deployed.step, v10_heal.step, v10_raw.step, STL envelopes) + CAD preview PNGs |
+| `meshes/` | Gmsh volume meshes (MSH 2.2, mm): `deployed.msh`, `stowed.msh`, `fin.msh`, plus `dt4_deployed.msh`, `assy0.msh` — not tracked in git (gitignored); rebuild via `scripts/build_mesh.py` |
+| `meshes/v1/` | first-generation meshes (superseded) |
+| `cases/deployed/`, `cases/stowed/`, `cases/fin/` | OpenFOAM cases (0/, system/, logs, postProcessing). Time directories, VTK dumps and polyMesh are gitignored by design |
 | `results/summary.md`, `summary.json` | force tables (this report's §4) |
 | `results/surface_{deployed,stowed,fin}.json` | peak-pressure locations, CP, area |
 | `results/FIGURE_reference_style.png` | reference-style collage |
 | `results/compare_slices.png`, `compare.png`, `convergence.png` | comparisons |
 | `figs/*.png` | 15 ParaView renders (slice U/p, surface p, mesh, streamlines) |
-| `build_mesh.py`, `clean_mesh.sh`, `prep_case.sh`, `make_case.py` | the pipeline |
-| `run_sequence.sh`/`stop_cap.sh`, `render_vtk.py`, `surface_stats.py`, `postprocess.py`, `collage.py` | solver driver + post-processing |
-| `v1/` | first-generation meshes (superseded) |
+| `scripts/` | pipeline and diagnostics: `build_mesh.py`, `clean_mesh.sh`, `prep_case.sh`, `make_case.py`, `run_case.sh` / `run_chain.sh` / `run_sequence.sh` / `stop_cap.sh` / `progress.sh` (solver drivers), `render_vtk.py` (pvbatch), `render_cfd.py`, `render_stl.py`, `clean_render_surface.py`, `surface_stats.py`, `postprocess.py`, `collage.py`, `make_report_figures.py`, `make_aoa_case.py`, `make_deployed.py`, `stlutil.py`, `system_changePatchDict.py`, `zero_internal.py`, plus one-off mesh diagnostics (`dt3.py`, `dt4.py`, `dtest.py`, `heal_test.py`, `mesh_probe.py`, `gmsh_probe*.py`, `cut_*.py`, `test_*.py`, `diag_fields.py`, `micro_cells.py`, `patch_sa.py`) |
+| `scripts/gpy`, `scripts/pyenv.sh` | Python wrapper (3.14.11 + numpy/matplotlib/gmsh bindings) |
+| `logs/` | diagnostic/run logs and completion markers from the campaign |
+| `refs/` | user-supplied reference screenshots (CAD images used as visual targets) |
 
-Reproduce: `./gpy build_mesh.py deployed && bash prep_case.sh deployed vessel &&
+> Note (2027-01-01): the deployed case's intermediate time directories
+> (225–300) and foamToVTK output are not on disk and are not tracked; the
+> deployed numbers in `results/summary.md` and `results/surface_deployed.json`
+> are intact. Stowed and fin time directories and VTK dumps are on disk but
+> untracked by design (regenerable via `scripts/build_mesh.py` →
+> `scripts/clean_mesh.sh` → `scripts/prep_case.sh`).
+
+Reproduce: `./scripts/gpy scripts/build_mesh.py deployed && bash scripts/prep_case.sh deployed vessel &&
 cd cases/deployed && simpleFoam` (stowed: same with `stowed`/`vessel`; fin:
 `fin`/`fin`), then `cd ../.. && foamToVTK -time 300 -fields '(U p)' -ascii` →
-`render_vtk.py` → `surface_stats.py` → `postprocess.py` → `collage.py`.
-`gpy` = python 3.14.11 wrapper (numpy/matplotlib/gmsh bindings).
+`scripts/render_vtk.py` → `scripts/surface_stats.py` → `scripts/postprocess.py` →
+`scripts/collage.py`. `gpy` = python 3.14.11 wrapper (numpy/matplotlib/gmsh bindings).

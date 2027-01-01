@@ -3,7 +3,7 @@ cfg = sys.argv[1]; mode = sys.argv[2]
 t0 = time.time()
 gmsh.initialize(); gmsh.option.setNumber('General.Terminal', 0)
 gmsh.model.add('d')
-src = 'deployed.step' if cfg == 'deployed' else '/home/KernelPanic/Downloads/curvedFinAssy.step'
+src = 'cad/deployed.step' if cfg == 'deployed' else '/home/KernelPanic/Downloads/curvedFinAssy.step'
 gmsh.model.occ.importShapes(src); gmsh.model.occ.synchronize()
 vol_of = {}
 for d, t in gmsh.model.getEntities(3):

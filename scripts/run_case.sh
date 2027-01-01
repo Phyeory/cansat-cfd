@@ -3,12 +3,12 @@
 # usage: ./run_case.sh CONFIG   (CONFIG = deployed | stowed | fin)
 set -u
 C=$1
-W=/home/KernelPanic/.zcode/workspace/6d6d2910-4278-45e6-9146-a7874b0033be/cansat-cfd/work
+W=/home/KernelPanic/cansat-cfd
 cd $W
 rm -rf cases/$C/constant/polyMesh cases/$C/[1-9]* 2>/dev/null
 python3 make_case.py $C > /dev/null
 echo "[$C] gmshToFoam ..."
-gmshToFoam $W/$C.msh -case $W/cases/$C -scale 0.001 > $W/cases/$C/log.gmshToFoam 2>&1 || { echo "[$C] gmshToFoam FAILED"; tail -20 $W/cases/$C/log.gmshToFoam; exit 1; }
+gmshToFoam $W/meshes/$C.msh -case $W/cases/$C -scale 0.001 > $W/cases/$C/log.gmshToFoam 2>&1 || { echo "[$C] gmshToFoam FAILED"; tail -20 $W/cases/$C/log.gmshToFoam; exit 1; }
 # reorder patches: rename default patch to 'sides' if present
 cd $W/cases/$C
 changeDictionary -dict system/changePatchDict > log.changeDict 2>&1 || true

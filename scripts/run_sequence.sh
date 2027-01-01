@@ -3,7 +3,7 @@
 # C_D plateaus (last WINDOW samples within TOL) or when endTime is reached.
 # deployed is already running when this script is launched; stowed and fin are started here.
 set +eu
-W=/home/KernelPanic/.zcode/workspace/6d6d2910-4278-45e6-9146-a7874b0033be/cansat-cfd/work
+W=/home/KernelPanic/cansat-cfd
 source /nix/store/jacwy0wbjsi96zygndw0mjyjk64nzhhz-openfoam-unwrapped-2512/opt/OpenFOAM-2512/etc/bashrc 2>/dev/null
 TOL=0.01; WINDOW=6       # 6 samples x 10 iterations = 50 iterations
 log() { echo "[$(date +%T)] $*" >> $W/log_run_chain.txt; }

@@ -6,7 +6,7 @@ for kv in sys.argv[1:]:
     try: gmsh.option.setNumber(k, float(v))
     except Exception as e: print('opt fail', k, v, e)
 gmsh.model.add('d')
-gmsh.model.occ.importShapes('v10_raw.step')
+gmsh.model.occ.importShapes('cad/v10_raw.step')
 gmsh.model.occ.synchronize()
 vols = gmsh.model.getEntities(3)
 X0, Y0 = -36.839, 27.485

@@ -3,7 +3,7 @@ t0=time.time()
 mode = sys.argv[1]
 gmsh.initialize(); gmsh.option.setNumber('General.Terminal', 0)
 gmsh.model.add('d')
-gmsh.model.occ.importShapes('v10_raw.step')
+gmsh.model.occ.importShapes('cad/v10_raw.step')
 gmsh.model.occ.synchronize()
 if mode == 'translate':
     gmsh.model.occ.translate([(3,1)], 0.01, 0.01, 0.01)
